@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking Lab Prep Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141726;
+    --surface2: #1c2035;
+    --border: #2a2f4a;
+    --accent: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #7a8298;
+    --green: #22c55e;
+    --yellow: #facc15;
+    --red: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0d0f1a 0%, #141726 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.12);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+  }
+  .module-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+  /* MODULE CARDS */
+  .module {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    scroll-margin-top: 20px;
+  }
+  .module:hover { border-color: #3a3f5a; }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .module-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0;
+  }
+  .module-num.m2 { background: var(--accent2); }
+  .module-num.m6 { background: var(--accent3); }
+  .module-num.m7 { background: var(--green); }
+  .module-num.m8 { background: var(--yellow); color: #111; }
+  .module-num.m9 { background: var(--red); }
+  .module-num.m11 { background: var(--accent); }
+
+  .module-title { font-size: 1.1rem; font-weight: 600; }
+  .module-subtitle { font-size: 0.8rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .toggle-icon { margin-left: auto; color: var(--muted); font-size: 1.2rem; transition: transform 0.3s; }
+  .module.open .toggle-icon { transform: rotate(180deg); }
+
+  .module-body { display: none; padding: 28px; }
+  .module.open .module-body { display: block; }
+
+  /* SECTION WITHIN MODULE */
+  .section { margin-bottom: 28px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CONCEPT CARDS */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .concept-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .concept-card h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+  .concept-card.orange h4 { color: var(--accent2); }
+  .concept-card.purple h4 { color: var(--accent3); }
+  .concept-card.green h4 { color: var(--green); }
+  .concept-card.yellow h4 { color: var(--yellow); }
+  .concept-card.red h4 { color: var(--red); }
+  .concept-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: #080a12;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: #a8d8ea;
+    overflow-x: auto;
+    margin: 12px 0;
+    white-space: pre;
+  }
+  .code-block .comment { color: var(--muted); }
+  .code-block .cmd { color: var(--green); }
+  .code-block .prompt { color: var(--accent2); }
+
+  /* ANALOGY BOX */
+  .analogy {
+    background: rgba(167,139,250,0.07);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .analogy-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .analogy p { font-size: 0.85rem; color: #c4b5fd; }
+
+  /* QUIZ */
+  .quiz-box {
+    background: rgba(0,229,255,0.04);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+  .quiz-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .quiz-q {
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 10px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
+  }
+  .quiz-a {
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    color: var(--green);
+    display: none;
+    margin-bottom: 12px;
+    margin-left: 14px;
+  }
+  .show-answer {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 14px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+  .show-answer:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin: 12px 0;
+  }
+  .data-table th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(42,47,74,0.5);
+    color: var(--text);
+  }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .data-table td:first-child { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 0.75rem; }
+
+  /* ALERT / TIP BOX */
+  .tip {
+    background: rgba(250,204,21,0.07);
+    border: 1px solid rgba(250,204,21,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.83rem;
+    color: #fde68a;
+    margin: 12px 0;
+  }
+  .tip strong { color: var(--yellow); }
+
+  /* DIAGRAM */
+  .diagram {
+    background: #080a12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .diagram .highlight { color: var(--accent); }
+  .diagram .highlight2 { color: var(--accent2); }
+  .diagram .highlight3 { color: var(--green); }
+
+  /* PROGRESS NAV */
+  .progress-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .progress-nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .progress-nav a:hover { border-color: var(--border); color: var(--text); }
+
+  /* LIST STYLES */
+  ul.point-list { padding-left: 0; list-style: none; }
+  ul.point-list li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  ul.point-list li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--accent);
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 4px;
+    background: rgba(0,229,255,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+  .tag.lab { background: rgba(34,197,94,0.1); color: var(--green); border-color: rgba(34,197,94,0.2); }
+  .tag.pt { background: rgba(250,204,21,0.1); color: var(--yellow); border-color: rgba(250,204,21,0.2); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .container { padding: 24px 16px; }
+    .module-body { padding: 20px 16px; }
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">ITN v7.0 — Lab Prep</div>
+  <h1>Intro to <span>Computer Networking</span><br>Your Survival Guide</h1>
+  <p>Everything you need for tomorrow's lab session — from zero to confident in one read.</p>
+  <div class="module-pills">
+    <a href="#m2" class="pill">Module 2 · Switch Config</a>
+    <a href="#m6" class="pill">Module 6 · Data Link</a>
+    <a href="#m7" class="pill">Module 7 · Ethernet</a>
+    <a href="#m8" class="pill">Module 8 · Network Layer</a>
+    <a href="#m9" class="pill">Module 9 · ARP</a>
+    <a href="#m11" class="pill">Module 11 · IPv4</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="progress-nav">
+    <a href="#m2">→ M2: Cisco IOS</a>
+    <a href="#m6">→ M6: Data Link</a>
+    <a href="#m7">→ M7: Ethernet</a>
+    <a href="#m8">→ M8: IP / Routing</a>
+    <a href="#m9">→ M9: ARP & ND</a>
+    <a href="#m11">→ M11: Subnetting</a>
+  </div>
+
+  <!-- ======================== MODULE 2 ======================== -->
+  <div class="module open" id="m2">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num m2">02</div>
+      <div>
+        <div class="module-title">Basic Switch & End Device Configuration</div>
+        <div class="module-subtitle">Cisco IOS · CLI Navigation · IP Setup</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+
+      <div class="section">
+        <div class="section-title">The Big Picture</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">In this module you learn to talk to a Cisco switch/router using its command-line interface (CLI). Think of it like learning keyboard shortcuts for a totally unfamiliar OS — once you know the structure, it clicks fast.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card orange">
+            <h4>Shell / CLI</h4>
+            <p>The text interface where you type commands to control the device. Like Terminal on Mac or Command Prompt on Windows.</p>
+          </div>
+          <div class="concept-card orange">
+            <h4>Kernel</h4>
+            <p>Handles communication between hardware and software. You don't interact with it directly.</p>
+          </div>
+          <div class="concept-card orange">
+            <h4>Why CLI over GUI?</h4>
+            <p>GUIs can crash. Network devices use CLI because it is stable, scriptable, and always available — even when the network is broken.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Access Methods — How to Connect</div>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>Console</h4>
+            <p>Physical cable (RJ-45 or USB) straight into the device. Used for first-time setup when there's no network yet.</p>
+          </div>
+          <div class="concept-card green">
+            <h4>SSH (Secure Shell)</h4>
+            <p>Encrypted remote connection over the network. <strong>Always use this</strong> instead of Telnet in real life.</p>
+          </div>
+          <div class="concept-card red">
+            <h4>Telnet</h4>
+            <p>Remote connection, but <strong>not encrypted</strong> — passwords travel in plain text. Avoid this in production!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">IOS Command Modes — The 3 Levels</div>
+        <div class="analogy">
+          <div class="analogy-label">Analogy</div>
+          <p>Think of a hospital: User EXEC is the waiting room (you can look around but do little). Privileged EXEC is the nurse's station (you can see everything). Global Config is the doctor's office (you can change things).</p>
+        </div>
+
+        <div class="diagram">
+<span class="highlight">Switch></span>           <span class="comment">← User EXEC mode  (type: enable)</span>
+<span class="highlight2">Switch#</span>           <span class="comment">← Privileged EXEC mode  (type: configure terminal)</span>
+<span class="highlight3">Switch(config)#</span>   <span class="comment">← Global Configuration mode</span>
+  └── <span class="highlight3">Switch(config-line)#</span>   <span class="comment">← Line Config (console/SSH/Telnet)</span>
+  └── <span class="highlight3">Switch(config-if)#</span>    <span class="comment">← Interface Config (per port/VLAN)</span>
+        </div>
+
+        <table class="data-table">
+          <thead><tr><th>Mode</th><th>Prompt</th><th>What You Can Do</th><th>Enter Command</th></tr></thead>
+          <tbody>
+            <tr><td>User EXEC</td><td>Switch&gt;</td><td>Basic monitoring only</td><td>Default on login</td></tr>
+            <tr><td>Privileged EXEC</td><td>Switch#</td><td>All show/debug commands</td><td>enable</td></tr>
+            <tr><td>Global Config</td><td>Switch(config)#</td><td>Change device settings</td><td>configure terminal</td></tr>
+            <tr><td>Line Config</td><td>Switch(config-line)#</td><td>Configure console/SSH/Telnet</td><td>line console 0</td></tr>
+            <tr><td>Interface Config</td><td>Switch(config-if)#</td><td>Configure a specific port</td><td>interface vlan 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Essential Commands — Know These!</div>
+        <div class="code-block"><span class="comment">-- Basic Device Config --</span>
+<span class="prompt">Switch(config)#</span> <span class="cmd">hostname SW-BAKU</span>         <span class="comment">← rename the device</span>
+<span class="prompt">Switch(config)#</span> <span class="cmd">enable secret cisco123</span>   <span class="comment">← set encrypted priv password</span>
+<span class="prompt">Switch(config)#</span> <span class="cmd">service password-encryption</span>  <span class="comment">← encrypt all passwords</span>
+<span class="prompt">Switch(config)#</span> <span class="cmd">banner motd # Authorized Only #</span>  <span class="comment">← login warning</span>
+
+<span class="comment">-- Save Config --</span>
+<span class="prompt">Switch#</span> <span class="cmd">copy running-config startup-config</span>  <span class="comment">← saves to NVRAM</span>
+<span class="prompt">Switch#</span> <span class="cmd">show running-config</span>                  <span class="comment">← view current config</span>
+
+<span class="comment">-- Assign IP to Switch (SVI) --</span>
+<span class="prompt">Switch(config)#</span> <span class="cmd">interface vlan 1</span>
+<span class="prompt">Switch(config-if)#</span> <span class="cmd">ip address 192.168.1.2 255.255.255.0</span>
+<span class="prompt">Switch(config-if)#</span> <span class="cmd">no shutdown</span>          <span class="comment">← TURN ON the interface</span>
+<span class="prompt">Switch(config)#</span> <span class="cmd">ip default-gateway 192.168.1.1</span>  <span class="comment">← router's IP</span>
+
+<span class="comment">-- Test Connectivity --</span>
+<span class="prompt">Switch#</span> <span class="cmd">ping 192.168.1.1</span>    <span class="comment">← sends 5 packets, look for !!!!!</span></div>
+
+        <div class="tip"><strong>💡 Key difference:</strong> <code>running-config</code> = RAM (lost on reboot). <code>startup-config</code> = NVRAM (survives reboot). Always save!</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Quick Practice Questions</div>
+        <div class="quiz-box">
+          <div class="quiz-title">🧠 Check Yourself</div>
+          <div class="quiz-q">1. What symbol tells you you're in Privileged EXEC mode?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">The # symbol. E.g., Switch#</div>
+
+          <div class="quiz-q">2. What's the difference between SSH and Telnet?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">SSH is encrypted (secure). Telnet sends everything in plain text — passwords included!</div>
+
+          <div class="quiz-q">3. What command do you run after configuring an interface to actually turn it on?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">no shutdown — interfaces are off by default on routers (but usually on for switch ports).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODULE 6 ======================== -->
+  <div class="module" id="m6">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num m6">06</div>
+      <div>
+        <div class="module-title">Data Link Layer</div>
+        <div class="module-subtitle">LLC · MAC · Topologies · CSMA/CD vs CSMA/CA</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+
+      <div class="section">
+        <div class="section-title">The Big Picture</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">The Data Link Layer (OSI Layer 2) is the layer responsible for moving data between two directly connected devices — NIC card to NIC card. It wraps packets into <em>frames</em> and handles access to the physical cable/wifi.</p>
+
+        <div class="concept-grid">
+          <div class="concept-card purple">
+            <h4>LLC Sublayer</h4>
+            <p>Logical Link Control — talks upward to network layer. Identifies which Layer 3 protocol (IPv4/IPv6) is being carried.</p>
+          </div>
+          <div class="concept-card purple">
+            <h4>MAC Sublayer</h4>
+            <p>Media Access Control — handles actual framing and controls WHO gets to use the wire at any moment.</p>
+          </div>
+        </div>
+
+        <div class="analogy">
+          <div class="analogy-label">Analogy</div>
+          <p>Imagine mailing a letter. The Data Link Layer is like the envelope — it has a "from" and "to" on it, but only for the next street (local delivery). Every time the letter reaches a new post office (router), it gets a fresh envelope with the next local addresses.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Network Topologies</div>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>Physical Topology</h4>
+            <p>How devices are actually wired together (the cables you can touch).</p>
+          </div>
+          <div class="concept-card">
+            <h4>Logical Topology</h4>
+            <p>How data flows through the network (virtual path, IP addresses).</p>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead><tr><th>Topology</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Point-to-Point</td><td>WAN</td><td>Direct link between 2 devices. Simplest WAN type.</td></tr>
+            <tr><td>Hub & Spoke</td><td>WAN</td><td>Central hub connects to branch sites via point-to-point links.</td></tr>
+            <tr><td>Mesh</td><td>WAN</td><td>Every device connected to every other. Highest redundancy.</td></tr>
+            <tr><td>Star / Extended Star</td><td>LAN</td><td>All devices connect to a central switch. Modern standard.</td></tr>
+            <tr><td>Bus</td><td>Legacy LAN</td><td>All devices on one cable. One failure = network down.</td></tr>
+            <tr><td>Ring</td><td>Legacy LAN</td><td>Each device connects to two neighbors forming a ring.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Half-Duplex vs Full-Duplex</div>
+        <div class="concept-grid">
+          <div class="concept-card yellow">
+            <h4>Half-Duplex</h4>
+            <p>Like a walkie-talkie — only one side can talk at a time. Used in WiFi (WLANs) and old hub-based Ethernet.</p>
+          </div>
+          <div class="concept-card green">
+            <h4>Full-Duplex</h4>
+            <p>Like a phone call — both sides can talk and listen simultaneously. Used in modern Ethernet switches.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">CSMA/CD vs CSMA/CA — The Access Control Rules</div>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>CSMA/CD (Collision Detection)</h4>
+            <p>Used in legacy wired Ethernet (hubs). Devices listen before transmitting. If a collision happens, they detect it, stop, wait a random time, and retry.</p>
+          </div>
+          <div class="concept-card">
+            <h4>CSMA/CA (Collision Avoidance)</h4>
+            <p>Used in WiFi (802.11). Devices announce how long they'll transmit so others can wait. <em>Avoids</em> collisions rather than detecting them after the fact.</p>
+          </div>
+        </div>
+        <div class="tip"><strong>Remember:</strong> CD = Collision <u>Detection</u> (wired, legacy). CA = Collision <u>Avoidance</u> (wireless). WiFi uses CA because you can't reliably "hear" a collision over radio.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">The Data Link Frame Structure</div>
+        <div class="diagram">
+┌──────────┬──────────────┬────────────────────────┬──────────────┐
+│  <span class="highlight">HEADER</span>   │              │         <span class="highlight2">DATA</span>            │   <span class="highlight3">TRAILER</span>   │
+│ Start    │  Addressing  │  (Layer 3 Packet)      │ Error Check  │
+│ Flag     │  Src+Dst MAC │                        │   (CRC/FCS)  │
+└──────────┴──────────────┴────────────────────────┴──────────────┘</div>
+        <p style="font-size:0.82rem;color:var(--muted);">The trailer's CRC (Cyclic Redundancy Check) lets the receiver detect errors — if the frame is corrupted, it gets thrown away.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODULE 7 ======================== -->
+  <div class="module" id="m7">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num m7">07</div>
+      <div>
+        <div class="module-title">Ethernet Switching</div>
+        <div class="module-subtitle">MAC Addresses · Address Tables · Forwarding Methods</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+
+      <div class="section">
+        <div class="section-title">The Big Picture</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">Ethernet is the dominant LAN technology. A switch intelligently forwards frames to the right port using MAC addresses — unlike an old hub which just yelled everything out every port.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">MAC Addresses — The Physical ID</div>
+        <div class="concept-grid">
+          <div class="concept-card green">
+            <h4>What is a MAC Address?</h4>
+            <p>48-bit hardware address burned into every NIC at manufacture. Expressed as 12 hex digits, e.g., <code>AA:BB:CC:11:22:33</code></p>
+          </div>
+          <div class="concept-card green">
+            <h4>OUI + Device ID</h4>
+            <p>First 6 hex digits = vendor (OUI, registered with IEEE). Last 6 hex digits = unique device ID assigned by the manufacturer.</p>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>MAC Address</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td>Unicast</td><td>Unique address</td><td>Delivered to one specific device only</td></tr>
+            <tr><td>Broadcast</td><td>FF:FF:FF:FF:FF:FF</td><td>Sent to ALL devices on the local network</td></tr>
+            <tr><td>Multicast</td><td>Starts with 01:00:5E (IPv4)</td><td>Delivered to a specific group of devices</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">How a Switch Learns & Forwards</div>
+        <div class="analogy">
+          <div class="analogy-label">Analogy</div>
+          <p>A switch is like a hotel receptionist who memorizes: "Room 101 = guest named MAC-AA, came in door 3." Next time someone asks for MAC-AA, the receptionist doesn't have to shout down all hallways — they know exactly which door to use.</p>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>Step 1: Learn (Source MAC)</h4>
+            <p>When a frame arrives, the switch records: <em>Source MAC → Port number</em> in its MAC address table (CAM table). Entry stays for ~5 minutes.</p>
+          </div>
+          <div class="concept-card">
+            <h4>Step 2: Forward (Destination MAC)</h4>
+            <p>Looks up destination MAC in the table. If found → sends out that specific port. If NOT found → floods out ALL ports except the one it came in on ("unknown unicast").</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Switch Forwarding Methods</div>
+        <div class="concept-grid">
+          <div class="concept-card yellow">
+            <h4>Store-and-Forward</h4>
+            <p>Receives the <em>entire</em> frame, checks CRC for errors, then forwards. Slower but reliable. Used when QoS matters (e.g., VoIP).</p>
+          </div>
+          <div class="concept-card orange">
+            <h4>Cut-Through (Fast-Forward)</h4>
+            <p>Reads only the destination MAC (first 6 bytes) and immediately forwards — before the frame finishes arriving. Lowest latency, no error checking.</p>
+          </div>
+          <div class="concept-card">
+            <h4>Fragment-Free</h4>
+            <p>Middle ground — checks the first 64 bytes (where most collisions show up) then forwards. Balances speed and error detection.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ethernet Frame Size Rules</div>
+        <div class="tip"><strong>Min frame:</strong> 64 bytes. <strong>Max frame:</strong> 1518 bytes. Frames under 64 bytes = "runt frame" (caused by collision, discarded). Frames over 1518 bytes = "jumbo frame" (usually dropped unless configured).</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Quick Practice Questions</div>
+        <div class="quiz-box">
+          <div class="quiz-title">🧠 Check Yourself</div>
+          <div class="quiz-q">1. A switch receives a frame but has no entry for the destination MAC. What does it do?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">It floods the frame out ALL ports except the one it came in on. This is called an "unknown unicast flood."</div>
+
+          <div class="quiz-q">2. What is the broadcast MAC address?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">FF:FF:FF:FF:FF:FF — all 48 bits set to 1. Every device on the LAN receives and processes a broadcast frame.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODULE 8 ======================== -->
+  <div class="module" id="m8">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num m8">08</div>
+      <div>
+        <div class="module-title">Network Layer</div>
+        <div class="module-subtitle">IP Characteristics · IPv4 vs IPv6 · Routing Basics</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+
+      <div class="section">
+        <div class="section-title">The Big Picture</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">The Network Layer (OSI Layer 3) handles end-to-end delivery across multiple networks using IP addresses. While Layer 2 only delivers from NIC to NIC on the same network, Layer 3 can route packets all the way across the internet.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3 Characteristics of IP</div>
+        <div class="concept-grid">
+          <div class="concept-card yellow">
+            <h4>Connectionless</h4>
+            <p>IP doesn't set up a connection before sending. Packets just go — like dropping a letter in a mailbox with no RSVP required.</p>
+          </div>
+          <div class="concept-card yellow">
+            <h4>Best Effort</h4>
+            <p>IP doesn't guarantee delivery. No acknowledgments, no retransmits. If a packet is lost, IP doesn't care — TCP handles that at Layer 4.</p>
+          </div>
+          <div class="concept-card yellow">
+            <h4>Media Independent</h4>
+            <p>IP works over any physical medium — copper, fiber, wireless. It doesn't care what's underneath it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">IPv4 Header — Key Fields</div>
+        <table class="data-table">
+          <thead><tr><th>Field</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Version</td><td>IPv4 = 0100 (binary), identifies the IP version</td></tr>
+            <tr><td>TTL (Time to Live)</td><td>Hop counter. Decremented by 1 at each router. When it hits 0, packet is discarded (prevents infinite loops)</td></tr>
+            <tr><td>Protocol</td><td>Identifies Layer 4 protocol inside (6=TCP, 17=UDP, 1=ICMP)</td></tr>
+            <tr><td>Source IPv4</td><td>32-bit sender address</td></tr>
+            <tr><td>Destination IPv4</td><td>32-bit receiver address</td></tr>
+            <tr><td>Differentiated Services</td><td>Used for QoS (traffic priority)</td></tr>
+            <tr><td>Header Checksum</td><td>Detects corruption in the header itself</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">IPv4 vs IPv6 — Why the Upgrade?</div>
+        <div class="concept-grid">
+          <div class="concept-card red">
+            <h4>IPv4 Problems</h4>
+            <p>Only ~4.3 billion addresses (32-bit). We've run out! NAT was invented as a workaround, adding complexity.</p>
+          </div>
+          <div class="concept-card green">
+            <h4>IPv6 Solution</h4>
+            <p>128-bit addresses = 340 undecillion addresses. Simplified header (40 bytes, fixed). No fragmentation by routers. No NAT needed.</p>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr></thead>
+          <tbody>
+            <tr><td>Address size</td><td>32 bits</td><td>128 bits</td></tr>
+            <tr><td>Address count</td><td>~4.3 billion</td><td>340 undecillion</td></tr>
+            <tr><td>Header size</td><td>Variable (20-60 bytes)</td><td>Fixed 40 bytes</td></tr>
+            <tr><td>Fragmentation</td><td>Routers can fragment</td><td>Source only, not routers</td></tr>
+            <tr><td>Checksum</td><td>In header</td><td>Removed (handled by L4)</td></tr>
+            <tr><td>Address resolution</td><td>ARP (broadcast)</td><td>ICMPv6 ND (multicast)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">How a Host Routes — The Decision Tree</div>
+        <div class="analogy">
+          <div class="analogy-label">Analogy</div>
+          <p>Sending a letter: if the friend lives with you → hand it directly (127.0.0.1). If they're in the same city → local post box (same network, send directly). If they're in another city → post office (different network, send to your Default Gateway / router).</p>
+        </div>
+        <div class="diagram">
+Is destination the same IP? → <span class="highlight">loopback (127.0.0.1)</span>
+Is destination on my network? → <span class="highlight2">send directly (ARP for MAC)</span>
+Is destination on a remote network? → <span class="highlight3">send to Default Gateway (router)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODULE 9 ======================== -->
+  <div class="module" id="m9">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num m9">09</div>
+      <div>
+        <div class="module-title">Address Resolution</div>
+        <div class="module-subtitle">ARP · IPv6 Neighbor Discovery · MAC vs IP</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+
+      <div class="section">
+        <div class="section-title">The Core Problem</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">You know someone's IP address — but to actually send them a frame on an Ethernet network, you need their <strong>MAC address</strong>. ARP (Address Resolution Protocol) bridges this gap for IPv4.</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>Same Network</h4>
+            <p>Destination MAC = the target device's actual MAC. ARP is used to find it.</p>
+          </div>
+          <div class="concept-card">
+            <h4>Different Network</h4>
+            <p>Destination MAC = your router's (default gateway's) MAC. IP handles the rest beyond your network.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">ARP — How It Works</div>
+        <div class="diagram">
+Host A wants to reach 192.168.1.5 but has no MAC for it.
+
+<span class="highlight">ARP Request (Broadcast):</span> "Who has 192.168.1.5? Tell 192.168.1.10"
+→ Sent to FF:FF:FF:FF:FF:FF (everyone gets it)
+
+<span class="highlight2">ARP Reply (Unicast):</span> "I have 192.168.1.5, my MAC is AA:BB:CC:DD:EE:FF"
+→ Sent only back to Host A
+
+Host A stores this in its <span class="highlight3">ARP table</span> (cache) for future use.</div>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>ARP Table Commands</h4>
+            <p><strong>On Cisco router:</strong> <code>show ip arp</code><br><strong>On Windows PC:</strong> <code>arp -a</code><br>Entries expire automatically after a timer (OS-specific).</p>
+          </div>
+          <div class="concept-card red">
+            <h4>ARP Security Risk</h4>
+            <p>ARP has no authentication! An attacker can send fake ARP replies to redirect traffic — called <strong>ARP Spoofing / ARP Poisoning</strong>. Modern enterprise switches have mitigations for this.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">IPv6 Neighbor Discovery (ND) — ARP's Replacement</div>
+        <div class="concept-grid">
+          <div class="concept-card purple">
+            <h4>Neighbor Solicitation (NS)</h4>
+            <p>Like an ARP Request — "Who has this IPv6 address?" Sent as <strong>multicast</strong> (not broadcast, which IPv6 doesn't have).</p>
+          </div>
+          <div class="concept-card purple">
+            <h4>Neighbor Advertisement (NA)</h4>
+            <p>Like an ARP Reply — "That's me, here's my MAC address."</p>
+          </div>
+          <div class="concept-card purple">
+            <h4>Router Solicitation / Advertisement</h4>
+            <p>RS/RA messages — devices ask for routers (RS), routers announce themselves (RA). Used to find the default gateway automatically.</p>
+          </div>
+        </div>
+        <div class="tip"><strong>Key difference from ARP:</strong> IPv6 ND uses multicast (not broadcast), so only relevant devices process the messages — more efficient on large networks.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Quick Practice Questions</div>
+        <div class="quiz-box">
+          <div class="quiz-title">🧠 Check Yourself</div>
+          <div class="quiz-q">1. You want to send data to 8.8.8.8 (Google DNS). What MAC address goes in the frame?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">Your default gateway's (router's) MAC address. 8.8.8.8 is a remote network, so the frame goes to the router. The IP destination remains 8.8.8.8, but the Layer 2 MAC destination is the router.</div>
+
+          <div class="quiz-q">2. What command on a Windows PC shows the ARP table?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">arp -a</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODULE 11 ======================== -->
+  <div class="module" id="m11">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num m11">11</div>
+      <div>
+        <div class="module-title">IPv4 Addressing & Subnetting</div>
+        <div class="module-subtitle">Subnet Masks · Prefix Notation · VLSM · Calculations</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+
+      <div class="section">
+        <div class="section-title">IPv4 Address Structure</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">Every IPv4 address is 32 bits long, split into a <strong>network portion</strong> and a <strong>host portion</strong>. The subnet mask tells you where the split is.</p>
+        <div class="diagram">
+IP Address:   <span class="highlight">192.168.1</span>.<span class="highlight2">42</span>
+Subnet Mask:  <span class="highlight">255.255.255</span>.<span class="highlight2">0</span>    (= /24)
+
+              <span class="highlight">└── Network portion ──┘</span> <span class="highlight2">└── Host ──┘</span></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Prefix Notation (CIDR) — Slash Notation</div>
+        <table class="data-table">
+          <thead><tr><th>Subnet Mask</th><th>CIDR</th><th>Network Bits</th><th>Host Bits</th><th>Usable Hosts</th></tr></thead>
+          <tbody>
+            <tr><td>255.0.0.0</td><td>/8</td><td>8</td><td>24</td><td>16,777,214</td></tr>
+            <tr><td>255.255.0.0</td><td>/16</td><td>16</td><td>16</td><td>65,534</td></tr>
+            <tr><td>255.255.255.0</td><td>/24</td><td>24</td><td>8</td><td>254</td></tr>
+            <tr><td>255.255.255.128</td><td>/25</td><td>25</td><td>7</td><td>126</td></tr>
+            <tr><td>255.255.255.192</td><td>/26</td><td>26</td><td>6</td><td>62</td></tr>
+            <tr><td>255.255.255.224</td><td>/27</td><td>27</td><td>5</td><td>30</td></tr>
+            <tr><td>255.255.255.240</td><td>/28</td><td>28</td><td>4</td><td>14</td></tr>
+            <tr><td>255.255.255.252</td><td>/30</td><td>30</td><td>2</td><td>2</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><strong>Formula:</strong> Usable hosts = 2^(host bits) − 2. Subtract 2 because network address and broadcast address are reserved.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3 Types of Addresses in Every Network</div>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <h4>Network Address</h4>
+            <p>All host bits = 0. Example: 192.168.1.<strong>0</strong>/24. Identifies the network itself. Cannot be assigned to a device.</p>
+          </div>
+          <div class="concept-card yellow">
+            <h4>Host Addresses</h4>
+            <p>Everything between network and broadcast. 192.168.1.<strong>1</strong> through 192.168.1.<strong>254</strong>. These are assignable.</p>
+          </div>
+          <div class="concept-card red">
+            <h4>Broadcast Address</h4>
+            <p>All host bits = 1. Example: 192.168.1.<strong>255</strong>/24. Packets to this address go to ALL hosts on the subnet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Unicast, Broadcast & Multicast</div>
+        <div class="concept-grid">
+          <div class="concept-card green">
+            <h4>Unicast</h4>
+            <p>One-to-one. Packet sent from one source to one specific destination. Normal everyday traffic.</p>
+          </div>
+          <div class="concept-card orange">
+            <h4>Broadcast</h4>
+            <p>One-to-all. Sent to every host on the subnet. ARP requests are broadcast. Routers do NOT forward broadcasts.</p>
+          </div>
+          <div class="concept-card purple">
+            <h4>Multicast</h4>
+            <p>One-to-group. Only devices subscribed to the multicast group receive it. Used for streaming, routing protocols (OSPF, RIP).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Public vs Private IP Addresses</div>
+        <table class="data-table">
+          <thead><tr><th>Range</th><th>Class</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>10.0.0.0 – 10.255.255.255</td><td>A (/8)</td><td>Private (home/office networks)</td></tr>
+            <tr><td>172.16.0.0 – 172.31.255.255</td><td>B (/12)</td><td>Private (home/office networks)</td></tr>
+            <tr><td>192.168.0.0 – 192.168.255.255</td><td>C (/24)</td><td>Private (home/office networks)</td></tr>
+            <tr><td>127.0.0.1</td><td>—</td><td>Loopback (your own machine)</td></tr>
+            <tr><td>Everything else</td><td>—</td><td>Public (internet routable)</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><strong>Why private IPs exist:</strong> IPv4 doesn't have enough addresses for everyone. Private addresses are reused inside networks; NAT translates them to one public IP for internet access.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Subnetting a /24 — Step by Step</div>
+        <div class="analogy">
+          <div class="analogy-label">Pizza Analogy</div>
+          <p>You have a /24 pizza (256 slices). If you want 4 subnets, cut it into 4 equal parts of 64 slices each → /26. If subnets need different sizes, you use VLSM (Variable Length Subnet Masking) — cut each piece to exactly the right size for the hunger level.</p>
+        </div>
+        <div class="code-block"><span class="comment">Example: Subnet 192.168.1.0/24 into 4 equal subnets</span>
+
+Borrow 2 bits from host portion → /26
+2² = 4 subnets, each with 64 addresses (62 usable)
+
+Subnet 1: 192.168.1.0/26    hosts: .1  to .62   broadcast: .63
+Subnet 2: 192.168.1.64/26   hosts: .65 to .126  broadcast: .127
+Subnet 3: 192.168.1.128/26  hosts: .129 to .190 broadcast: .191
+Subnet 4: 192.168.1.192/26  hosts: .193 to .254 broadcast: .255</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">VLSM — Variable Length Subnet Masking</div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">VLSM lets you use different sized subnets for different needs — instead of wasting addresses by giving everyone the same big subnet. A department with 5 PCs gets a /29 (6 usable), not a /24 (254 usable).</p>
+        <div class="tip"><strong>VLSM Rule:</strong> Always assign the <em>largest</em> subnet first, then carve out smaller ones from the remaining space.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Quick Practice Questions</div>
+        <div class="quiz-box">
+          <div class="quiz-title">🧠 Check Yourself</div>
+          <div class="quiz-q">1. What is the network address, broadcast address, and first usable host for 192.168.5.0/24?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">Network: 192.168.5.0 | Broadcast: 192.168.5.255 | First host: 192.168.5.1 | Last host: 192.168.5.254</div>
+
+          <div class="quiz-q">2. How many usable hosts are in a /26 subnet?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">Host bits = 32 - 26 = 6 bits. 2⁶ = 64 addresses. Usable = 64 - 2 = 62 hosts.</div>
+
+          <div class="quiz-q">3. Is 172.20.5.1 a private or public IP address?</div>
+          <button class="show-answer" onclick="showA(this)">Show Answer</button>
+          <div class="quiz-a">Private — it falls in the 172.16.0.0 – 172.31.255.255 range (Class B private).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEAT SHEET -->
+  <div class="module" id="cheatsheet">
+    <div class="module-header" onclick="toggle(this)">
+      <div class="module-num" style="background:linear-gradient(135deg,var(--accent),var(--accent3));font-size:16px;">★</div>
+      <div>
+        <div class="module-title">Master Cheat Sheet — Key Terms</div>
+        <div class="module-subtitle">Everything in one place before your lab</div>
+      </div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="module-body">
+      <table class="data-table">
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>MAC Address</td><td>48-bit hardware ID on every NIC. Layer 2 address. Local delivery only.</td></tr>
+          <tr><td>IP Address</td><td>32-bit (IPv4) or 128-bit (IPv6) logical address. Layer 3. End-to-end delivery.</td></tr>
+          <tr><td>ARP</td><td>Address Resolution Protocol. Maps IPv4 → MAC on local network.</td></tr>
+          <tr><td>Default Gateway</td><td>The router's IP. Where you send packets destined for other networks.</td></tr>
+          <tr><td>Subnet Mask</td><td>Identifies which part of an IP is network vs host. e.g. 255.255.255.0</td></tr>
+          <tr><td>CIDR / Prefix</td><td>Shorthand for subnet mask. /24 = 255.255.255.0</td></tr>
+          <tr><td>VLSM</td><td>Variable Length Subnet Masking — use different sized subnets for different needs.</td></tr>
+          <tr><td>TTL</td><td>Time to Live. Hop counter on IP packet. Decrements at each router. Packet dropped at 0.</td></tr>
+          <tr><td>CSMA/CD</td><td>Collision Detection — used in legacy wired Ethernet with hubs.</td></tr>
+          <tr><td>CSMA/CA</td><td>Collision Avoidance — used in WiFi (802.11 WLAN).</td></tr>
+          <tr><td>LLC</td><td>Logical Link Control — upper Data Link sublayer. Talks to Layer 3.</td></tr>
+          <tr><td>MAC (sublayer)</td><td>Lower Data Link sublayer. Handles framing, error detection, media access.</td></tr>
+          <tr><td>Store-and-Forward</td><td>Switch receives whole frame, checks CRC, then forwards. Reliable.</td></tr>
+          <tr><td>Cut-Through</td><td>Switch reads only destination MAC, forwards immediately. Faster, no error check.</td></tr>
+          <tr><td>Privileged EXEC</td><td>IOS mode with # prompt. Full access to show/debug commands.</td></tr>
+          <tr><td>running-config</td><td>Current active config in RAM. Lost on reboot if not saved.</td></tr>
+          <tr><td>startup-config</td><td>Saved config in NVRAM. Loaded on boot.</td></tr>
+          <tr><td>ICMPv6 ND</td><td>IPv6's replacement for ARP. Uses Neighbor Solicitation/Advertisement messages.</td></tr>
+          <tr><td>Broadcast Domain</td><td>Group of devices that receive each other's broadcasts. Routers separate them.</td></tr>
+          <tr><td>no shutdown</td><td>IOS command to activate/enable an interface (interfaces are often off by default).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  ITN v7.0 — Intro to Networks · Study Guide · Modules 2, 6, 7, 8, 9, 11
+</footer>
+
+<script>
+function toggle(header) {
+  const module = header.parentElement;
+  module.classList.toggle('open');
+}
+
+function showA(btn) {
+  const answer = btn.nextElementSibling;
+  if (answer.style.display === 'block') {
+    answer.style.display = 'none';
+    btn.textContent = 'Show Answer';
+  } else {
+    answer.style.display = 'block';
+    btn.textContent = 'Hide Answer';
+  }
+}
+</script>
+</body>
+</html>
